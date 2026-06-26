@@ -1,0 +1,20 @@
+{
+  "name": "online-judge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dockerized Node.js online judge platform",
+  "scripts": {
+    "compose:up": "docker compose up --build",
+    "compose:down": "docker compose down",
+    "compose:down:volumes": "docker compose down -v",
+    "prisma:migrate": "prisma migrate dev --schema prisma/schema.prisma",
+    "prisma:generate": "prisma generate --schema prisma/schema.prisma",
+    "build:runners": "docker build -t online-judge-cpp-runner ./runners/cpp && docker build -t online-judge-python-runner ./runners/python && docker build -t online-judge-javascript-runner ./runners/javascript"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0"
+  }
+}

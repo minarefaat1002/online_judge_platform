@@ -1,0 +1,16 @@
+{
+  "name": "online-judge-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bullmq": "^5.58.5",
+    "dockerode": "^4.0.2",
+    "ioredis": "^5.4.1",
+    "prisma": "^5.22.0"
+  }
+}

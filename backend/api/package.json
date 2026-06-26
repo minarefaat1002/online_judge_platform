@@ -1,0 +1,19 @@
+{
+  "name": "online-judge-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@bull-board/api": "^8.1.2",
+    "@bull-board/express": "^8.1.2",
+    "@prisma/client": "^5.22.0",
+    "bullmq": "^5.58.5",
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1",
+    "prisma": "^5.22.0",
+    "zod": "^4.4.3"
+  }
+}
