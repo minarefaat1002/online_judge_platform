@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SubmissionStatus {
+  QUEUED
+  COMPILING
+  RUNNING
+  COMPLETED
+  INTERNAL_ERROR
+}
+
+enum SubmissionVerdict {
+  ACCEPTED
+  WRONG_ANSWER
+  COMPILATION_ERROR
+  RUNTIME_ERROR
+  TIME_LIMIT_EXCEEDED
+  MEMORY_LIMIT_EXCEEDED
+  INTERNAL_ERROR
+}
+
+model Problem {
+  id            String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title         String
+  statement     String
+  timeLimitMs   Int              @default(2000)
+  memoryLimitMb Int              @default(256)
+  examples      ProblemExample[]
+  testCases     TestCase[]
+  submissions   Submission[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+}
+
+model ProblemExample {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  problemId   String   @db.Uuid
+  input       String
+  output      String
+  explanation String?
+  order       Int      @default(0)
+  problem     Problem  @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@index([problemId])
+}
+
+model TestCase {
+  id                String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  problemId         String           @db.Uuid
+  input             String
+  expectedOutput    String
+  isHidden          Boolean          @default(true)
+  order             Int              @default(0)
+  problem           Problem          @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  testCaseResults   TestCaseResult[]
+  createdAt         DateTime         @default(now())
+
+  @@index([problemId])
+}
+
+model Submission {
+  id              String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  problemId       String             @db.Uuid
+  language        String
+  sourceCode      String
+  status          SubmissionStatus   @default(QUEUED)
+  verdict         SubmissionVerdict?
+  executionTimeMs Int?
+  memoryUsedKb    Int?
+  errorMessage    String?
+  createdAt       DateTime           @default(now())
+  startedAt       DateTime?
+  finishedAt      DateTime?
+  problem         Problem            @relation(fields: [problemId], references: [id])
+  result          TestCaseResult?
+
+  @@index([problemId])
+  @@index([status])
+}
+
+model TestCaseResult {
+  id              String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  submissionId    String            @db.Uuid
+  testCaseId      String            @db.Uuid
+  verdict         SubmissionVerdict
+  executionTimeMs Int?
+  memoryUsedKb    Int?
+  output          String?
+  errorMessage    String?
+  submission      Submission        @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  testCase        TestCase          @relation(fields: [testCaseId], references: [id], onDelete: Cascade)
+  createdAt       DateTime          @default(now())
+
+  @@unique([submissionId])
+  @@index([testCaseId])
+}
