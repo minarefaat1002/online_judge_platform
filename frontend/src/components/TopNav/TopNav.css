@@ -1,0 +1,77 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 64px;
+  padding: 0 24px;
+  color: #ffffff;
+  background: #0b1220;
+  border-bottom: 1px solid #233044;
+}
+
+.brand,
+.topnav {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 10px;
+  min-width: 154px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #ffffff;
+  background: #2f6df6;
+  border-radius: 7px;
+}
+
+.brand strong {
+  font-size: 1.1rem;
+}
+
+.topnav {
+  align-self: stretch;
+  gap: 8px;
+  margin-right: auto;
+  border-left: 1px solid #2a364a;
+  padding-left: 24px;
+}
+
+.topnav button {
+  position: relative;
+  align-self: stretch;
+  padding: 0 12px;
+  color: #c7d2e2;
+  background: transparent;
+  border: 0;
+}
+
+.topnav button.active,
+.topnav button:hover {
+  color: #ffffff;
+}
+
+.topnav button.active::after {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  height: 3px;
+  content: "";
+  background: #3478f6;
+  border-radius: 999px 999px 0 0;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 18px;
+  }
+} 

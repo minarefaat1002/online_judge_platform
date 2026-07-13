@@ -1,0 +1,15 @@
+.app-shell {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.content {
+  min-width: 0;
+  padding: 28px 32px;
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 14px;
+  }
+}

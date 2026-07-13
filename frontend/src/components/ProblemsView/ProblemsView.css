@@ -1,0 +1,74 @@
+.coding-content {
+  padding: 0;
+  background: #111c2e;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  margin-bottom: 14px;
+  padding: 0 12px;
+  color: #315f67;
+  font-weight: 800;
+  background: #e8f4f3;
+  border: 1px solid #c8e5e1;
+  border-radius: 6px;
+}
+
+.coding-content .back-button {
+  margin: 14px 18px 0;
+}
+
+.problem-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.78fr) minmax(560px, 1.22fr);
+  gap: 0;
+  align-items: start;
+}
+
+.coding-content .problem-layout {
+  min-height: calc(100vh - 114px);
+  padding: 14px 18px 18px;
+}
+
+.problem-details,
+.submission-panel {
+  background: #ffffff;
+  border: 1px solid #dce3ea;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(23, 32, 48, 0.06);
+}
+
+.coding-content .problem-details,
+.coding-content .submission-panel {
+  min-height: calc(100vh - 146px);
+  color: #e8eef8;
+  background: #142236;
+  border-color: #2c3b52;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.coding-content .problem-details {
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+.coding-content .submission-panel {
+  border-radius: 0 8px 8px 0;
+}
+
+.coding-content pre {
+  color: #dbe6f7;
+  background: #101a2a;
+  border-color: #34455f;
+}
+
+@media (max-width: 980px) {
+  .problem-layout {
+    grid-template-columns: 1fr;
+  }
+}
