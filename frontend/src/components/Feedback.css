@@ -1,0 +1,39 @@
+.alert,
+.empty-state,
+.loading {
+  border-radius: 8px;
+}
+
+.alert {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid;
+}
+
+.alert.error {
+  color: #9f1d2f;
+  background: #fff0f2;
+  border-color: #f2bdc5;
+}
+
+.empty-state,
+.loading {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid #dce3ea;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
