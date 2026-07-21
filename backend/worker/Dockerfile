@@ -1,8 +1,8 @@
-FROM node:20
+FROM node:20-alpine
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y openssl
+RUN apk add --no-cache openssl
 
 COPY worker/package.json ./package.json
 RUN npm install --omit=dev
