@@ -1,4 +1,4 @@
-FROM python:3.12
+FROM python:3.12-slim
 
 RUN useradd -m runner
 COPY run.sh /usr/local/bin/run.sh
