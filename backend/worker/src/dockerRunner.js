@@ -81,7 +81,7 @@ async function runSubmissionContainer({ submissionId, language, timeLimitMs, mem
       AutoRemove: true,
       SecurityOpt: ["no-new-privileges"],
       Tmpfs: {
-        "/tmp": "rw,nosuid,size=128m"
+        "/tmp": "rw,nosuid,exec,size=128m"
       },
       Binds: [`${hostDir}:/sandbox/workspace:rw`]
     }

@@ -2,6 +2,10 @@
 
 A Dockerized online judge platform built with React, Node.js, Express, PostgreSQL, Redis, BullMQ, Prisma, and Docker-based code runners.
 
+## Architecture
+
+![Online Judge Platform architecture](docs/architecture.png)
+
 ## Run
 
 Make sure Docker is running, then start the project with the observability profile and 3 worker containers:
