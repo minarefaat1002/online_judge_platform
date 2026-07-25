@@ -1,5 +1,10 @@
 const maxMemoryMb = Number(process.env.MAX_MEMORY_MB || 512);
 
+function numberFromEnv(name, fallback) {
+  const value = Number(process.env[name] || fallback);
+  return Number.isFinite(value) && value >= 0 ? value : fallback;
+}
+
 const config = {
   databaseUrl: process.env.DATABASE_URL,
   redisUrl: process.env.REDIS_URL || "redis://redis:6379",
@@ -14,6 +19,15 @@ const config = {
     cpp: "online-judge-cpp-runner",
     python: "online-judge-python-runner",
     javascript: "online-judge-javascript-runner"
+  },
+  runnerPool: {
+    enabled: process.env.RUNNER_POOL_ENABLED !== "false",
+    acquireTimeoutMs: numberFromEnv("RUNNER_POOL_ACQUIRE_TIMEOUT_MS", 30000),
+    sizes: {
+      cpp: numberFromEnv("CPP_POOL_SIZE", 1),
+      python: numberFromEnv("PYTHON_POOL_SIZE", 1),
+      javascript: numberFromEnv("JAVASCRIPT_POOL_SIZE", 1)
+    }
   }
 };
 
